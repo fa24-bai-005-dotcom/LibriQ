@@ -1,0 +1,25 @@
+LIBRIQ — ARCHITECTURAL HERO UPDATE
+
+What changed:
+- Replaced the centered hero and small-book carousel with an asymmetric editorial layout.
+- Added oversized Cormorant Garamond typography, an ivory/charcoal/burgundy palette, and an art-directed layered book composition.
+- The hero's three book visuals are generated from distinct records in the live catalogue.
+- The primary cover opens the existing shared catalogue detail modal.
+- Refined the top navigation styling for a more premium product identity.
+- No autoplay, carousel, or unnecessary hero animation.
+
+Files changed:
+- templates/index.html (hero markup only)
+- static/css/style.css (new isolated architectural hero and navigation styles appended)
+- static/js/app.js (populate the hero from the live catalogue; open the existing book detail modal)
+
+Preserved:
+- Flask backend, database and API routes
+- ML and neuro-symbolic/KRR logic
+- Catalogue, circulation, recommendations, knowledge graph, knowledge base, Q-Bot and analytics
+- Existing featured-book-of-the-day section and its refresh selection behaviour
+
+Run from the LibriQ folder:
+  pip install -r requirements.txt
+  python app.py
+Then visit http://127.0.0.1:5000

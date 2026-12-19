@@ -1,0 +1,17 @@
+LibriQ editorial hero update
+
+Updated:
+- templates/index.html: replaced only the hero section with the supplied centered editorial book-carousel and split book-detail layout.
+- static/css/style.css: added scoped warm ivory, muted plum, Cormorant Garamond / Inter styling, shelf pedestal, navigation arrows, responsive detail layout, and a smaller circular pointer indicator.
+- static/js/app.js: adapted the hero carousel to the live /api/books catalogue and the existing borrow flow. Navigation uses arrows, keyboard, and drag. No autoplay.
+
+Preserved:
+- app.py, database models and routes
+- ML recommendation modules
+- Prolog / KRR files
+- all non-hero sections and existing frontend functionality
+
+Run:
+  pip install -r requirements.txt
+  python app.py
+Then open http://127.0.0.1:5000

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibriQ | Intelligent Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/shelf.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bookshelf.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/expert-system.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">▤</span> LibriQ</a>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#catalog">Books</a><a href="#recommendations">Recommendations</a>
+    <a href="#knowledge">Knowledge Graph</a><a href="#reasoning">Knowledge Base</a><a href="#expert-system">Expert System</a><a href="#krr-studio">KRR Studio</a><a href="#universe">AI Universe</a><a href="#analytics">Analytics</a>
+  </nav>
+  <div class="top-actions"><button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button><span class="avatar">FR</span></div>
+</header>
+
+<main>
+<section class="lq-hero" id="home" aria-labelledby="heroHeadline">
+  <div class="lq-hero-copy">
+    <p class="lq-overline">Smarter · Deeper · Personalized</p>
+    <h1 id="heroHeadline">LibriQ</h1>
+    <p class="lq-tagline">Discover your next chapter.</p>
+    <p class="lq-lead">An intelligent library experience powered by Knowledge Representation &amp; AI.</p>
+    <div class="lq-actions">
+      <a class="lq-btn lq-btn-fill" href="#catalog">Explore Library <span aria-hidden="true">→</span></a>
+      <a class="lq-btn lq-btn-line" href="#about">Discover LibriQ</a>
+    </div>
+  </div>
+
+  <div class="lq-shelf" id="lqShelf" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured books from the LibriQ collection. Use the left and right arrow keys to browse.">
+    <div class="lq-track" id="lqTrack"></div>
+    <div class="lq-ledge" aria-hidden="true"></div>
+    <p class="lq-caption" id="lqCaption" aria-live="polite"><span class="lq-caption-meta" id="lqCaptionMeta"></span></p>
+    <button class="lq-arrow lq-arrow-prev" id="lqPrev" type="button" aria-label="Previous book">←</button>
+    <button class="lq-arrow lq-arrow-next" id="lqNext" type="button" aria-label="Next book">→</button>
+    <div class="lq-cursor" id="lqCursor" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="section intro" id="about">
+  <div><p class="eyebrow">A NEW WAY TO DISCOVER</p><h2>More than a library.<br><em>A world of knowledge.</em></h2></div>
+  <p>LibriQ brings together library operations, knowledge representation, logical reasoning, and machine learning in one connected experience. Explore books, manage circulation, and discover what to read next.</p>
+</section>
+
+<section class="featured-book-day" id="featuredBookDay" aria-labelledby="featuredBookHeading">
+  <div class="featured-book-inner">
+    <div class="featured-book-art" aria-label="Featured book cover">
+      <button class="lq-feature-cover" id="featuredBookCover" type="button" aria-label="Open the featured book"></button>
+      <div class="lq-feature-ledge" aria-hidden="true"></div>
+    </div>
+    <div class="featured-book-copy">
+      <p class="eyebrow">FEATURED BOOK OF THE DAY</p>
+      <h2 id="featuredBookHeading">A story worth <em>discovering.</em></h2>
+      <p class="featured-book-title" id="featuredBookTitle">Finding today's featured book…</p>
+      <p class="featured-book-author" id="featuredBookAuthor"></p>
+      <p class="featured-book-tags"><span class="lq-chip" id="featuredBookGenre"></span><span class="lq-chip lq-chip-soft" id="featuredBookStock"></span></p>
+      <p class="featured-book-description" id="featuredBookDescription">A new title from the LibriQ catalogue, selected for today's reading.</p>
+      <button class="lq-btn lq-btn-fill" id="featuredBookDiscover" type="button" disabled>Discover this book <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2>Find your next <em>favourite.</em></h2></div><span class="muted" id="bookCount">Loading collection…</span></div>
+  <div class="toolbar"><input id="bookSearch" type="search" placeholder="Search books, authors or topics…"><select id="genreFilter"><option value="">All genres</option></select></div>
+  <div id="bookGrid" class="book-grid"><div class="empty">Loading books…</div></div>
+</section>
+
+<section class="section feature-band" id="circulation">
+  <div><p class="eyebrow">CIRCULATION MADE SIMPLE</p><h2>Your reading,<br><em>beautifully organized.</em></h2><p>Issue a book, return it, or reserve a title that is currently unavailable. Demo borrowing rules are checked by the backend.</p></div>
+  <div class="panel circulation-panel">
+    <div class="panel-title"><div><span class="eyebrow">QUICK ISSUE</span><h3>Borrow a book</h3></div><span class="status-dot">● Live demo</span></div>
+    <label>Student<select id="studentSelect"></select></label>
+    <label>Book<select id="issueBookSelect"></select></label>
+    <button class="btn primary full" id="issueButton">Issue selected book ↗</button>
+    <p class="notice" id="issueMessage">Borrowing period: 14 days · Maximum 3 active books.</p>
+  </div>
+</section>
+
+<section class="section discovery-section" id="recommendations">
+  <div class="discovery-heading">
+    <div class="discovery-kicker"><span class="discovery-rule"></span> THE ART OF FINDING YOUR NEXT READ <span class="discovery-rule"></span></div>
+    <p class="eyebrow">A PERSONALIZED READING EDIT</p>
+    <h2>Not just what you like.<br><em>What you’ll love discovering.</em></h2>
+    <p class="discovery-intro">A thoughtful little detour through the catalogue, selected from your reading interests and the ideas that connect them.</p>
+    <button class="btn outline" id="refreshRecommendations">Find me another shelf <span>↗</span></button>
+  </div>
+  <div class="discovery-shelf-head"><span>THE LIBRIQ READING EDIT</span><span>CURATED BY YOUR INTERESTS&nbsp; · &nbsp;UPDATED LIVE</span></div>
+  <div id="recommendationGrid" class="book-grid discovery-grid"><div class="empty">Preparing recommendations…</div></div>
+  <div class="discovery-foot"><span>01 — FOLLOW YOUR CURIOSITY</span><span>Every recommendation comes with a reason.</span></div>
+</section>
+
+<section class="section learning-section" id="learning-paths">
+  <div class="section-heading"><div><p class="eyebrow">LEARN WITH A PURPOSE</p><h2>Your personal <em>learning path.</em></h2></div><span class="pill">Prerequisite-aware discovery</span></div>
+  <p class="section-sub">Explore a suggested reading sequence assembled from LibriQ catalogue topics and prerequisite relationships. The path is a transparent demo, not a claim of validated learner outcomes.</p>
+  <div class="learning-controls"><label for="learningGoal">Choose a learning goal</label><select id="learningGoal"><option value="artificial intelligence">Artificial Intelligence</option><option value="programming">Programming</option><option value="data science">Data Science</option><option value="science">Science</option></select><button class="btn primary" id="buildLearningPath">Build my path ↗</button></div>
+  <div id="learningPathOutput" class="learning-path-output"><p class="muted">Choose a goal and build a suggested sequence from available LibriQ books.</p></div>
+</section>
+
+<section class="section knowledge-section" id="knowledge">
+  <div class="section-heading"><div><p class="eyebrow">CONNECTED IDEAS</p><h2>The knowledge <em>universe.</em></h2></div><span class="pill">Knowledge graph demo</span></div>
+  <p class="section-sub">Explore how subjects and books connect. Select a node to inspect its label.</p>
+  <div class="knowledge-layout"><div id="knowledgeGraph"></div><div class="knowledge-note"><span class="large-icon">✳</span><h3>Knowledge is connected.</h3><p>Topics, books and prerequisites can be represented as entities and relationships. This graph is a visual sample of the LibriQ knowledge base.</p><div class="legend"><span>● Topic</span><span>● Book</span></div></div></div>
+</section>
+
+<section class="section reasoning-section" id="reasoning">
+  <div class="section-heading"><div><p class="eyebrow">KNOWLEDGE REPRESENTATION & REASONING</p><h2>Think in <em>rules.</em></h2></div><span class="pill">Interactive reasoning lab</span></div>
+  <div class="reasoning-grid"><div class="panel code-panel"><div class="panel-title"><h3>Knowledge base rules</h3><span class="status-dot">● Live catalog reasoning</span></div><pre><code>book(Title, Author, Genre).
+available(Title) :- copies_available(Title, N), N > 0.
+
+recommend(Student, Book) :-
+  likes(Student, Interest),
+  related_to(Book, Interest),
+  available(Book).</code></pre><label class="query-label" for="knowledgeQuery">Write a query</label><textarea id="knowledgeQuery" class="knowledge-query" spellcheck="false">available(Book).</textarea><div class="query-examples"><button type="button" data-query="available(Book).">Available books</button><button type="button" data-query="genre(Book, programming).">Programming books</button><button type="button" data-query="author(Book, Tolkien).">By Tolkien</button><button type="button" data-query="unavailable(Book).">Unavailable books</button><button type="button" data-query="count_books(Total).">Count titles</button></div><div class="query-row"><span class="muted small">Prolog-inspired query syntax</span><button class="btn primary" id="runQuery">Run query ↗</button></div></div>
+  <div class="panel result-panel"><span class="eyebrow">LIVE QUERY RESULT</span><h3 id="queryTitle">Awaiting query</h3><div id="queryOutput" class="query-output">Write a query or choose an example, then press Run query.</div><p class="muted small">Queries are evaluated against the current LibriQ database using the built-in rule interpreter. The included .pl file can also be explored with SWI-Prolog.</p></div></div>
+</section>
+
+<section class="section neuro-section" id="neuro-symbolic">
+  <div class="section-heading"><div><p class="eyebrow">NEURAL PREDICTION MEETS SYMBOLIC LOGIC</p><h2>The neuro-symbolic <em>reasoner.</em></h2></div><span class="pill">DL + KRR integration</span></div>
+  <p class="section-sub">A two-hidden-layer neural network predicts each book's genre from its catalog metadata. Those predictions become symbolic facts, then a Horn-clause engine applies 25 logical rules to derive explainable recommendations.</p>
+  <div class="neuro-layout">
+    <div class="panel neuro-controls"><label for="neuroQuery">What topic are you interested in?</label><input id="neuroQuery" value="Recommend books about artificial intelligence" placeholder="e.g. recommend programming books"><label for="neuroMode">Inference strategy</label><select id="neuroMode"><option value="forward">Forward chaining (data-driven)</option><option value="backward">Backward chaining (goal-driven)</option></select><button class="btn primary" id="runNeuro">Run neural + symbolic reasoning ↗</button><div class="neuro-metrics"><span><strong>2</strong> neural hidden layers</span><span><strong>25</strong> Horn rules</span><span><strong>2</strong> inference modes</span></div></div>
+    <div class="panel neuro-results"><span class="eyebrow">EXPLAINABLE INFERENCE OUTPUT</span><h3 id="neuroTitle">Waiting for a query</h3><div id="neuroOutput" class="neuro-output">Run the reasoner to see neural predictions, symbolic facts, derived recommendations and the proof trace.</div></div>
+  </div>
+  <p class="neuro-note">Research honesty: this is a small educational MLP trained on the current demo catalog labels. It demonstrates the complete prediction-to-fact-to-inference pipeline, but the dataset is small and the model is not yet validated on a held-out benchmark or based on an approved 2026 journal paper.</p>
+</section>
+
+<section class="section intelligence-tools" id="ai-research-lab">
+  <div class="section-heading"><div><p class="eyebrow">MEASURE, COMPARE, IMPROVE</p><h2>AI research <em>lab.</em></h2></div><span class="pill">Evaluation & what-if experiments</span></div>
+  <div class="research-grid">
+    <article class="panel"><span class="eyebrow">MODEL EVALUATION</span><h3>How well does the model generalize?</h3><p class="section-sub">Run a held-out evaluation when the catalogue has enough examples per class. Small or imbalanced catalogues may return an honest data-insufficiency notice.</p><button class="btn primary" id="evaluateModel">Evaluate model ↗</button><div id="modelEvaluationOutput" class="research-output">No evaluation run yet.</div></article>
+    <article class="panel"><span class="eyebrow">WHAT-IF REASONING</span><h3>Change a condition. Compare conclusions.</h3><label for="whatIfA">Original reader interest</label><input id="whatIfA" value="Recommend books about artificial intelligence"><label for="whatIfB">Alternative reader interest</label><input id="whatIfB" value="Recommend beginner programming books"><button class="btn primary" id="runWhatIf">Compare scenarios ↗</button><div id="whatIfOutput" class="research-output">Run two scenarios to compare their derived recommendations.</div></article>
+  </div>
+  <div class="panel rule-library"><div class="section-heading"><div><p class="eyebrow">RULE INSPECTION</p><h3>Knowledge rule library</h3></div><span class="pill" id="ruleCountBadge">25+ logical rules</span></div><p class="section-sub">Inspect the executable rule set used by the neuro-symbolic reasoner. Rules are source-controlled in this version; this panel is an inspection and teaching interface, not an editor.</p><div id="ruleLibraryOutput" class="rule-library-list">Loading rules…</div></div>
+  <div class="research-reference"><strong>Research direction (2026):</strong> Ontology-guided neuro-symbolic GraphRAG for grounded query answering, Benfenati &amp; Rinaldi, <em>Neural Computing and Applications</em> (Springer), 2026. DOI: <a href="https://doi.org/10.1007/s00521-026-12495-0" target="_blank" rel="noopener">10.1007/s00521-026-12495-0</a>. A JCR impact factor of 4.5 is listed for 2023 in the journal-metrics source; this is not a 2026 JIF. Verify the latest Clarivate JCR value through your institution before submission. LibriQ implements a simplified, domain-specific analogue: ontology/graph-grounded retrieval, explicit symbolic rules and provenance-style evidence traces. This is not a reproduction of the paper's full GraphRAG system.</div>
+</section>
+
+<section class="section krr-studio" id="krr-studio">
+  <div class="section-heading"><div><p class="eyebrow">FROM YOUR KRR SYLLABUS TO WORKING INTELLIGENCE</p><h2>The KRR <em>studio.</em></h2></div><span class="pill">12 interactive concept labs</span></div>
+  <p class="section-sub">Explore how LibriQ represents knowledge, derives conclusions, handles exceptions, reasons under uncertainty and plans actions. Each lab runs against the live library catalog.</p>
+  <div class="krr-concept-grid" id="krrConceptGrid">
+    <button class="krr-concept active" data-module="facts"><span>01 · REPRESENTATION</span><strong>Facts, predicates &amp; vocabulary</strong><small>Inspect book facts and relationships.</small></button>
+    <button class="krr-concept" data-module="production"><span>02 · RULE SYSTEMS</span><strong>Production rules &amp; conflict resolution</strong><small>Fire rules and inspect the matched conditions.</small></button>
+    <button class="krr-concept" data-module="frames"><span>03 · OBJECTS</span><strong>Frames &amp; inheritance</strong><small>Explore category frames and inherited properties.</small></button>
+    <button class="krr-concept" data-module="defaults"><span>04 · DEFAULTS</span><strong>Default &amp; closed-world reasoning</strong><small>See how exceptions change conclusions.</small></button>
+    <button class="krr-concept" data-module="fol"><span>05 · LOGIC</span><strong>First-order logic</strong><small>Test simple predicates and quantified statements.</small></button>
+    <button class="krr-concept" data-module="proof"><span>06 · PROOF</span><strong>Unification, resolution &amp; Horn clauses</strong><small>Inspect a proof trace for a query.</small></button>
+    <button class="krr-concept" data-module="chaining"><span>07 · INFERENCE</span><strong>Forward &amp; backward chaining</strong><small>Compare data-driven and goal-driven reasoning.</small></button>
+    <button class="krr-concept" data-module="bayes"><span>08 · UNCERTAINTY</span><strong>Bayesian-style recommendation</strong><small>See evidence-weighted interest matching.</small></button>
+    <button class="krr-concept" data-module="description"><span>09 · ONTOLOGY</span><strong>Description logic &amp; subsumption</strong><small>Inspect class and subclass membership.</small></button>
+    <button class="krr-concept" data-module="asp"><span>10 · CONSTRAINTS</span><strong>Answer-set / constraint planning</strong><small>Find a feasible selection under constraints.</small></button>
+    <button class="krr-concept" data-module="strips"><span>11 · ACTIONS</span><strong>Situation calculus &amp; STRIPS</strong><small>Plan a borrowing sequence with preconditions.</small></button>
+    <button class="krr-concept" data-module="hybrid"><span>12 · HYBRID AI</span><strong>Hybrid reasoning</strong><small>Combine rules, catalog similarity and confidence.</small></button>
+  </div>
+  <div class="krr-workbench panel">
+    <div class="krr-workbench-head"><div><span class="eyebrow">INTERACTIVE CONCEPT WORKBENCH</span><h3 id="krrLabTitle">Facts, predicates &amp; vocabulary</h3><p id="krrLabDescription">Inspect structured facts stored in the live LibriQ catalog.</p></div><span class="krr-live">● LOCAL KNOWLEDGE BASE</span></div>
+    <label for="krrInput">Try a query or goal</label>
+    <div class="krr-input-row"><input id="krrInput" value="show facts about Python Programming" placeholder="Enter a query or goal…"><button class="btn primary" id="runKrrLab">Run concept ↗</button></div>
+    <div class="krr-examples" id="krrExamples"><button data-krr-example="show facts about Python Programming">Example query</button></div>
+    <div class="krr-output" id="krrOutput"><span class="muted">Choose a concept and run its example to see the reasoning trace.</span></div>
+    <p class="krr-disclaimer">Academic implementation note: the workbench demonstrates executable Python-backed reasoning over LibriQ's database. The Prolog source remains available separately; external SWI-Prolog and Clingo solvers are optional integrations, not assumed to be installed.</p>
+  </div>
+</section>
+
+<section class="section universe-section" id="universe">
+  <div class="section-heading"><div><p class="eyebrow">MEET YOUR READING COMPANION</p><h2>The AI knowledge <em>universe.</em></h2></div><span class="pill">LibriQ reading assistant</span></div>
+  <div class="universe-shell">
+    <div class="robot-stage"><div class="robot-orbit orbit-one"></div><div class="robot-orbit orbit-two"></div><svg class="robot-illustration" viewBox="0 0 240 260" role="img" aria-label="Friendly LibriQ robot reading companion"><defs><linearGradient id="botBody" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff8ef"/><stop offset="1" stop-color="#d9b9b8"/></linearGradient><linearGradient id="botScreen" x1="0" x2="1"><stop stop-color="#58323c"/><stop offset="1" stop-color="#9a6570"/></linearGradient></defs><path d="M120 18v22" stroke="#9a6570" stroke-width="6" stroke-linecap="round"/><circle cx="120" cy="14" r="8" fill="#c58d91"/><rect x="48" y="42" width="144" height="112" rx="34" fill="url(#botBody)" stroke="#9a6570" stroke-width="4"/><rect x="65" y="59" width="110" height="77" rx="23" fill="url(#botScreen)"/><ellipse class="robot-eye" cx="96" cy="94" rx="8" ry="11" fill="#fff5e9"/><ellipse class="robot-eye" cx="144" cy="94" rx="8" ry="11" fill="#fff5e9"/><path d="M104 116q16 13 32 0" fill="none" stroke="#f7d9d4" stroke-width="4" stroke-linecap="round"/><path d="M48 83H31q-10 0-10 12v22q0 10 10 10h17M192 83h17q10 0 10 12v22q0 10-10 10h-17" fill="none" stroke="#9a6570" stroke-width="7" stroke-linecap="round"/><rect x="77" y="160" width="86" height="65" rx="24" fill="url(#botBody)" stroke="#9a6570" stroke-width="4"/><circle cx="120" cy="190" r="12" fill="#b77d83"/><path d="M84 224l-10 18m82-18 10 18" stroke="#9a6570" stroke-width="9" stroke-linecap="round"/><path d="M90 241h-20m100 0h-20" stroke="#9a6570" stroke-width="8" stroke-linecap="round"/></svg><span class="robot-spark spark-a">✦</span><span class="robot-spark spark-b">✧</span><p class="robot-caption">Q-Bot · Your library companion</p></div>
+    <div class="assistant-panel"><div class="assistant-heading"><div><span class="status-dot">● ONLINE</span><h3>Ask Q-Bot anything.</h3><p>Ask about topics, authors, genres or what to read next. I'll search the LibriQ collection and explain my picks.</p></div></div><div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-bubble bot-bubble">Hello! I'm Q-Bot. Tell me what you're curious about, and I'll find books from our library for you. ✨</div></div><div class="assistant-suggestions"><button type="button" data-prompt="Recommend beginner-friendly books about artificial intelligence">AI for beginners</button><button type="button" data-prompt="I want to learn Python programming">Learn Python</button><button type="button" data-prompt="Suggest an interesting fiction book">Fiction picks</button></div><form id="assistantForm" class="assistant-input-row"><input id="assistantInput" autocomplete="off" placeholder="Ask for a book, topic or recommendation…" required><button class="btn primary" type="submit">Ask Q-Bot ↗</button></form><p class="assistant-footnote">Catalog-grounded assistant · Recommendations use your local LibriQ records, not an external generative AI service.</p></div>
+  </div>
+</section>
+
+<section class="section analytics-section" id="analytics">
+  <div class="section-heading"><div><p class="eyebrow">LIBRARY INTELLIGENCE</p><h2>Stories in the <em>numbers.</em></h2></div><span class="pill">Live local database</span></div>
+  <div class="stat-grid"><article class="stat-card"><span>Total book copies</span><strong id="statBooks">—</strong><small>Across the collection</small></article><article class="stat-card"><span>Available copies</span><strong id="statAvailable">—</strong><small>Ready to borrow</small></article><article class="stat-card"><span>Active loans</span><strong id="statLoans">—</strong><small>Currently checked out</small></article><article class="stat-card"><span>Students</span><strong id="statStudents">—</strong><small>Demo member records</small></article></div>
+  <div class="chart-card"><div><p class="eyebrow">COLLECTION OVERVIEW</p><h3>Copies by genre</h3></div><div class="chart-wrap"><canvas id="genreChart"></canvas></div></div>
+</section>
+
+<section class="section admin-section" id="admin">
+  <div class="section-heading"><div><p class="eyebrow">LIBRARIAN WORKSPACE</p><h2>Care for the <em>collection.</em></h2></div><span class="pill">Admin demo</span></div>
+  <div class="admin-grid"><div class="panel"><h3>Add a new book</h3><form id="addBookForm" class="form-grid"><input name="title" placeholder="Book title" required><input name="author" placeholder="Author" required><input name="genre" placeholder="Genre" required><input name="year" type="number" placeholder="Publication year" value="2024" min="1000" max="2100"><input name="total_copies" type="number" placeholder="Copies" value="1" min="1"><textarea name="description" placeholder="Short description"></textarea><button class="btn primary" type="submit">Add to collection +</button></form><p id="adminMessage" class="notice"></p></div><div class="panel"><h3>Recent circulation</h3><div id="loanList" class="loan-list">No circulation records yet.</div></div></div>
+</section>
+
+
+<section class="section expert-system-section" id="expert-system" aria-label="LibriQ Prolog Expert System">
+  <div class="expert-page">
+<div class="ex-shell">
+    <section class="ex-heading"><div><p class="ex-eyebrow">SYMBOLIC INTELLIGENCE · SWI-PROLOG</p><h1>Expert <em>System.</em></h1><p>Explore the library's facts, rules, reasoning paths and test results in one place.</p></div><div class="ex-status" id="engineStatus"><i></i><span>Checking engine…</span></div></section>
+    <section class="ex-stats"><article><span>KNOWLEDGE FACTS</span><strong id="factCount">—</strong><small>Declared library knowledge</small></article><article><span>HORN RULES</span><strong id="ruleCount">—</strong><small>Executable inference rules</small></article><article><span>PROLOG MODULES</span><strong>11</strong><small>Separated by responsibility</small></article><article><span>TEST CASES</span><strong>21</strong><small>Expected-versus-actual checks</small></article></section>
+    <nav class="ex-tabs" aria-label="Expert system sections"><button class="active" data-tab="overview">Overview</button><button data-tab="knowledge">Knowledge Base</button><button data-tab="rules">Rule Explorer</button><button data-tab="explain">Explanation Centre</button><button data-tab="console">Query Console</button><button data-tab="tests">Testing Centre</button><button data-tab="advanced">Advanced KRR</button></nav>
+    <section class="ex-panel active" id="tab-overview"><div class="ex-two"><article class="ex-card ex-welcome"><p class="ex-eyebrow">LIBRIQ PROLOG ENGINE</p><h2>Reasoning you can <em>inspect.</em></h2><p>This module uses a dedicated SWI-Prolog knowledge base. It is separate from LibriQ's existing Python recommendation and neuro-symbolic features.</p><div class="ex-chips"><span>Facts &amp; predicates</span><span>Horn clauses</span><span>Inheritance</span><span>Default reasoning</span><span>Explanation traces</span></div></article><article class="ex-card"><h3>Module architecture</h3><ul class="ex-module-list"><li><b>facts.pl</b><span>Domain knowledge and vocabulary</span></li><li><b>rules.pl</b><span>Recommendation and eligibility logic</span></li><li><b>inheritance.pl</b><span>Taxonomy and inherited properties</span></li><li><b>defaults.pl</b><span>Exceptions and negation-as-failure</span></li><li><b>control.pl</b><span>Cut and goal ordering</span></li><li><b>dynamic_knowledge.pl</b><span>Runtime knowledge updates</span></li><li><b>explain.pl</b><span>Why/how explanations</span></li></ul></article></div><article class="ex-card ex-note"><b>Engine requirement</b><span id="engineMessage">Checking whether SWI-Prolog is installed…</span><code>swipl -q -s prolog/main.pl -g start</code></article></section>
+    <section class="ex-panel" id="tab-knowledge"><div class="ex-panel-head"><div><p class="ex-eyebrow">DECLARED DOMAIN KNOWLEDGE</p><h2>Knowledge <em>Base.</em></h2><p>Facts and predicate vocabulary loaded from <code>prolog/facts.pl</code>.</p></div><button class="ex-button" id="reloadFacts">Refresh facts ↻</button></div><div class="ex-card ex-manage"><h3>Live knowledge management</h3><p>Add or remove an availability fact. Changes are made through Prolog dynamic predicates and saved to the local knowledge file.</p><div class="ex-manage-row"><input id="manageBook" class="ex-input" placeholder="Book identifier, e.g. python_programming"><button class="ex-button" id="addAvailability">Assert availability</button><button class="ex-button ex-secondary" id="removeAvailability">Retract availability</button><button class="ex-button ex-secondary" id="saveKnowledge">Save facts</button><button class="ex-button ex-secondary" id="loadKnowledge">Load saved facts</button></div><div id="manageOutput" class="ex-output">No knowledge changes made.</div></div><div class="ex-two"><article class="ex-card"><h3>Predicate vocabulary</h3><div id="vocabulary" class="ex-vocabulary">Loading vocabulary…</div></article><article class="ex-card"><h3>Fact explorer <span id="visibleFactCount"></span></h3><input id="factSearch" class="ex-input" placeholder="Filter facts…"><div id="factsList" class="ex-facts">Loading facts…</div></article></div></section>
+    <section class="ex-panel" id="tab-rules"><div class="ex-panel-head"><div><p class="ex-eyebrow">RULE-BASED INFERENCE</p><h2>Rule <em>Explorer.</em></h2><p>Inspect the actual clauses used by the expert system.</p></div></div><div class="ex-card"><div class="ex-rule"><b>Direct recommendation</b><code>recommend(S, B) :- likes_book(S, B), available(B).</code><span>A student's interest matches the book genre, and the book is available.</span></div><div class="ex-rule"><b>Related-interest recommendation</b><code>recommend(S, B) :- likes(S, G), related_interest(G, R), genre(B, R), available(B).</code><span>Uses a relationship between topics to derive an indirect recommendation.</span></div><div class="ex-rule"><b>Three-level dependency</b><code>student_recommendation → suitable_book → recommend → likes_book / genre</code><span>Derived predicates depend on lower-level facts and rules.</span></div><div class="ex-rule"><b>Inheritance</b><code>inherited_property(Class, Property)</code><span>Looks up properties locally or through ancestor classes.</span></div><div class="ex-rule"><b>Defaults and exceptions</b><code>default_borrowable(Book) :- book(Book), \+ reference_only(Book).</code><span>Uses the closed-world assumption; a reference-only fact defeats the default.</span></div><div class="ex-rule"><b>Procedural control</b><code>loan_limit(Student, 5) :- membership(Student, premium), !.</code><span>Cut commits to the premium-member branch.</span></div></div></section>
+    <section class="ex-panel" id="tab-explain"><div class="ex-panel-head"><div><p class="ex-eyebrow">TRANSPARENT INFERENCE</p><h2>Explanation <em>Centre.</em></h2><p>Ask the Prolog engine to explain a sample recommendation.</p></div></div><article class="ex-card"><div class="ex-answer-prompt"><div><b>Why was Python Programming recommended to student1?</b><span>Example explanation request</span></div><button class="ex-button" id="explainButton">Explain this result ↗</button></div><div id="explanationOutput" class="ex-output">No explanation requested yet.</div></article></section>
+    <section class="ex-panel" id="tab-console"><div class="ex-panel-head"><div><p class="ex-eyebrow">ASK THE KNOWLEDGE BASE</p><h2>Prolog Query <em>Console.</em></h2><p>Use the guided query options to execute supported queries against SWI-Prolog.</p></div></div><article class="ex-card"><label for="expertQuestion">Ask a library reasoning question</label><textarea id="expertQuestion" class="ex-textarea" rows="3" placeholder="Which books would you recommend for student1?"></textarea><div class="ex-examples"><button data-question="Recommend books for student1">Recommendations</button><button data-question="Which books are available?">Available books</button><button data-question="Is student1 eligible to borrow?">Borrowing eligibility</button><button data-question="Explain why Python Programming was recommended">Explain a recommendation</button></div><button class="ex-button" id="askExpert">Run reasoning ↗</button><div id="expertQueryOutput" class="ex-output">Your Prolog result will appear here.</div><p class="ex-disclaimer">For safety, this web console uses predefined, validated query patterns. The full SWI-Prolog console remains available locally through <code>start.</code></p></article></section>
+    <section class="ex-panel" id="tab-advanced">
+      <div class="ex-panel-head"><div><p class="ex-eyebrow">ASSIGNMENT REASONING CONCEPTS</p><h2>Advanced <em>KRR.</em></h2><p>Demonstrations of the required Prolog concepts, backed by the dedicated source modules.</p></div></div>
+      <div class="ex-two">
+        <article class="ex-card"><h3>Class hierarchy &amp; inheritance</h3><pre class="ex-code">book_item
+├── fiction_book
+│   └── fantasy_book
+└── academic_book
+    └── programming_book</pre><p>Query inherited properties with <code>inherited_property(programming_book, Property).</code></p></article>
+        <article class="ex-card"><h3>Defaults &amp; exceptions</h3><p>Default: a catalogue book is borrowable unless it is marked reference-only. Default: a student is active unless suspended.</p><code>default_borrowable(Book)</code><p>Try the exception: <code>default_borrowable(encyclopedia_set).</code></p></article>
+        <article class="ex-card"><h3>Negation as failure</h3><p>Closed-world demonstrations:</p><ul><li><code>not_currently_available(Book)</code></li><li><code>student_has_no_fine(Student)</code></li><li><code>student_not_suspended(Student)</code></li></ul></article>
+        <article class="ex-card"><h3>Procedural control &amp; cut</h3><p><code>loan_limit(Student, Limit)</code> uses cut to commit to the premium or regular membership branch. Goal ordering in <code>controlled_eligibility/1</code> checks the student before policy conditions.</p></article>
+        <article class="ex-card"><h3>Collection predicates</h3><p><code>findall/3</code> collects available books; <code>bagof/3</code> groups books by genre; <code>setof/3</code> returns sorted unique authors.</p></article>
+        <article class="ex-card"><h3>Explanation queries</h3><p>Use <code>how(recommend(Student, Book), Explanation).</code> for a supported explanation and <code>why_not_recommended(Student, Book, Reason).</code> to inspect a failed recommendation.</p></article>
+      </div>
+    </section>
+    <section class="ex-panel" id="tab-tests"><div class="ex-panel-head"><div><p class="ex-eyebrow">VERIFICATION</p><h2>Testing <em>Centre.</em></h2><p>Run the Prolog unit test suite and inspect its real output.</p></div><button class="ex-button" id="runTests">Run Prolog tests ↗</button></div><article class="ex-card"><div id="testOutput" class="ex-output">Tests have not been run in this session.</div><p class="ex-disclaimer">The test suite is defined in <code>prolog/tests.pl</code>. Only results returned by SWI-Prolog are reported as executed.</p></article></section>
+    <footer class="ex-footer"><span>LibriQ · AIC372 Knowledge Representation &amp; Reasoning</span><span>SWI-Prolog powered module</span></footer>
+  </div>
+  </div>
+</section>
+
+<section class="section footer-cta"><p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Stay curious.<br><em>Keep discovering.</em></h2><a class="btn primary" href="#home">Back to the beginning ↑</a></section>
+</main>
+<footer><a class="brand" href="#home">▤ LibriQ</a><span>Intelligent Library Management & Recommendation System</span><span>Academic demo · Sample data</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<div class="lq-detail" id="lqDetail" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lqDetailTitle">
+  <div class="lq-detail-top"><button class="lq-detail-close" id="lqDetailClose" type="button">CLOSE</button><span class="lq-detail-brand">LibriQ</span></div>
+  <div class="lq-detail-body">
+    <div class="lq-detail-copy">
+      <p class="lq-detail-genre"><span id="lqDetailGenre"></span><span class="lq-detail-rating" id="lqDetailRating" hidden></span></p>
+      <h2 class="lq-detail-title" id="lqDetailTitle"></h2>
+      <p class="lq-detail-author" id="lqDetailAuthor"></p>
+      <p class="lq-detail-desc" id="lqDetailDesc"></p>
+      <h3 class="lq-detail-sub">Overview</h3>
+      <p class="lq-detail-overview" id="lqDetailOverview"></p>
+      <dl class="lq-facts" id="lqFacts"></dl>
+      <div class="lq-detail-actions"><button class="lq-detail-btn fill" id="lqBorrow" type="button">Borrow this book</button><button class="lq-detail-btn line" id="lqSimilar" type="button">Similar books</button></div>
+    </div>
+    <div class="lq-detail-cover" id="lqDetailCover"></div>
+  </div>
+</div>
+<div class="book-modal" id="bookModal" aria-hidden="true"><div class="book-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-cover" id="modalCover"></div><div><p class="eyebrow">FROM THE LIBRIQ COLLECTION</p><h2 id="modalBookTitle"></h2><p id="modalBookAuthor" class="muted"></p><p id="modalBookDescription"></p><p id="modalBookAvailability" class="pill"></p><button class="btn primary" id="modalSelectBook">Borrow this book ↗</button></div></div></div>
+<script src="{{ url_for('static', filename='js/covers.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shelf.js') }}"></script>
+<script src="{{ url_for('static', filename='js/hero.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+<script src="{{ url_for('static', filename='js/expert-system.js') }}"></script>
+</body>
+</html>

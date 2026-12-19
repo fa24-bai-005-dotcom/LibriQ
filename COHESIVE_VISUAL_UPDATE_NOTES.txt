@@ -1,0 +1,15 @@
+LIBRIQ COHESIVE VISUAL UPDATE
+
+Updated:
+- static/css/style.css: unified light palette (warm ivory, charcoal, deep burgundy), consistent section backgrounds, burgundy navigation/controls, connected hero-to-intro transition, and matching dark-theme palette.
+- static/css/shelf.css: existing shelf styling retained; the new shared descriptions are styled by the cohesive rules in style.css.
+- static/js/shelf.js: each book in every shelf compartment now has a visible title, author, and catalogue description below its shelf. If the catalogue description is blank, a neutral metadata-based fallback is used (no invented plot summary).
+
+Preserved:
+- Flask backend, database, routes, ML, KRR, catalogue data, search/filtering, borrowing, recommendations, modal interactions, and other application modules.
+- Existing hero composition and book cover generation.
+
+Checks:
+- node --check passed for app.js, shelf.js, and covers.js.
+- Existing Python test suite: 10 tests passed.
+- Full browser/Flask smoke test was not run in this build environment.

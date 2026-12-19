@@ -1,0 +1,145 @@
+/* ==========================================================
+   LibriQ hero — centred intro, bookshelf carousel, book detail page
+   Self-contained (everything is prefixed lq-) so the older layered
+   rules in style.css cannot interfere with it.
+   ========================================================== */
+.lq-hero{
+  --lq-h-wine:#6f2a45;--lq-h-wine-deep:#4c1a2f;--lq-h-wine-hover:#581f37;
+  --lq-h-ink:#4c1a2f;--lq-h-soft:#6b4a56;--lq-h-faint:#8a7078;
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  padding:40px 3% 26px;
+  background:radial-gradient(ellipse 60% 46% at 50% 22%,rgba(255,250,248,.75),rgba(255,250,248,0) 72%),radial-gradient(ellipse 70% 38% at 50% 92%,rgba(201,138,151,.2),rgba(201,138,151,0) 72%),var(--lq-bg,#F6E8E5);
+}
+.lq-hero-copy{position:relative;z-index:3;max-width:860px;margin:0 auto}
+.lq-overline{margin:0 0 14px;font:600 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.38em;text-indent:.42em;color:#7b5f68;text-transform:uppercase}
+.lq-hero h1{margin:0;font:600 clamp(64px,7.6vw,110px)/.92 "Cormorant Garamond",Georgia,serif;letter-spacing:-.035em;color:var(--lq-h-ink)}
+.lq-tagline{margin:6px 0 14px;font:italic 500 clamp(26px,3.2vw,44px)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;color:#5d2640}
+.lq-lead{margin:0 auto;max-width:680px;font:400 clamp(15px,1.25vw,17.5px)/1.6 "Inter",system-ui,sans-serif;color:var(--lq-h-soft)}
+.lq-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:20px}
+.lq-btn{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:999px;font:600 14px/1 "Inter",system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.lq-btn-fill{background:linear-gradient(180deg,#7d3150,#652440);color:#fff4ea;box-shadow:0 10px 22px rgba(92,26,52,.26)}
+.lq-btn-fill:hover{background:linear-gradient(180deg,#6a2744,#521c34);transform:translateY(-2px)}
+.lq-btn-line{border-color:rgba(111,42,69,.45);background:rgba(255,250,246,.5);color:var(--lq-h-wine)}
+.lq-btn-line:hover{background:var(--lq-h-wine);border-color:var(--lq-h-wine);color:#fff4ea;transform:translateY(-2px)}
+.lq-btn:focus-visible{outline:2px solid #b0506d;outline-offset:3px}
+
+/* ---------- Shelf / carousel ---------- */
+.lq-shelf{position:relative;z-index:2;width:min(1400px,100%);height:520px;margin:14px auto 0;outline:none;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.lq-shelf:focus-visible{outline:2px solid rgba(176,80,109,.55);outline-offset:6px;border-radius:14px}
+.lq-track{position:absolute;left:0;right:0;top:0;bottom:62px;padding-top:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  overflow:hidden}
+.lq-book{position:absolute;left:50%;bottom:6px;padding:0;margin:0;border:0;background:transparent;cursor:pointer;
+  border-radius:3px 6px 6px 3px;
+  transition:transform .75s cubic-bezier(.22,.8,.22,1),width .75s cubic-bezier(.22,.8,.22,1),height .75s cubic-bezier(.22,.8,.22,1),opacity .6s ease,filter .6s ease;
+  will-change:transform,width,height;
+  box-shadow:0 14px 18px -8px rgba(76,26,47,.45),0 3px 5px rgba(76,26,47,.22)}
+.lq-book.is-center{box-shadow:0 26px 30px -10px rgba(76,26,47,.55),0 6px 10px rgba(76,26,47,.25)}
+.lq-book:focus-visible{outline:2px solid #b0506d;outline-offset:4px}
+.lq-book svg{display:block;width:100%;height:100%;border-radius:inherit;pointer-events:none}
+.lq-book.is-hidden{opacity:0;pointer-events:none;visibility:hidden;transition:transform .75s cubic-bezier(.22,.8,.22,1),width .75s,height .75s,opacity .5s,visibility 0s .75s}
+/* soft spine highlight, like a real hard cover */
+.lq-book:before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.26) 0,rgba(255,255,255,.2) 3.5%,rgba(255,255,255,0) 9%,rgba(0,0,0,0) 90%,rgba(0,0,0,.14) 100%)}
+
+.lq-ledge{position:absolute;left:1%;right:1%;bottom:44px;height:26px;border-radius:2px 2px 50% 50%/2px 2px 100% 100%;
+  background:linear-gradient(180deg,#fffaf6 0%,#f1dcd8 60%,#e5c3c3 100%);
+  box-shadow:0 18px 26px -6px rgba(110,38,62,.28),0 2px 0 rgba(255,255,255,.9) inset}
+.lq-caption{position:absolute;left:0;right:0;bottom:6px;margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none}
+.lq-caption-title{font:italic 500 18px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--lq-h-wine-deep);transition:opacity .25s}
+.lq-caption-meta{font:600 12.5px/1 "Inter",system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:#7b5f68;transition:opacity .25s}
+.lq-caption.is-swapping .lq-caption-title,.lq-caption.is-swapping .lq-caption-meta{opacity:0}
+
+.lq-arrow{position:absolute;z-index:20;top:calc((100% - 62px)/2 - 24px);width:50px;height:50px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid rgba(111,42,69,.18);background:rgba(255,255,255,.94);color:var(--lq-h-wine);font:400 19px/1 "Inter",system-ui,sans-serif;cursor:pointer;
+  box-shadow:0 8px 18px rgba(92,26,52,.2);transition:transform .2s,background .2s,color .2s}
+.lq-arrow:hover{background:var(--lq-h-wine);color:#fff;transform:scale(1.08)}
+.lq-arrow:focus-visible{outline:2px solid #b0506d;outline-offset:3px}
+.lq-arrow-prev{left:1%}.lq-arrow-next{right:1%}.lq-arrow:active{transform:scale(.94)}
+
+/* follower cursor (fine pointers only; enabled from JS) */
+.lq-cursor{position:absolute;z-index:30;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;opacity:0;
+  display:grid;place-items:center;border:1px solid rgba(92,26,52,.7);background:rgba(255,250,246,.18);
+  font:700 9px/1 "Inter",system-ui,sans-serif;letter-spacing:.16em;text-indent:.16em;color:transparent;
+  transition:width .28s cubic-bezier(.22,.8,.22,1),height .28s cubic-bezier(.22,.8,.22,1),margin .28s cubic-bezier(.22,.8,.22,1),background .25s,color .2s,border-color .25s,opacity .2s}
+.lq-cursor:before{content:"";width:4px;height:4px;border-radius:50%;background:#5c1a34;transition:opacity .2s}
+.lq-cursor.is-visible{opacity:1}
+.lq-cursor.is-active{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(111,32,60,.94);border-color:transparent;color:#fff4ea}
+.lq-cursor.is-active:before{opacity:0}
+.lq-cursor span{position:absolute}
+.lq-shelf.has-cursor,.lq-shelf.has-cursor .lq-book{cursor:none}
+.lq-shelf.has-cursor .lq-arrow{cursor:pointer}
+
+/* ---------- Book detail page ---------- */
+.lq-detail{position:fixed;inset:0;z-index:3000;display:none;overflow:auto;background:radial-gradient(ellipse 70% 60% at 25% 30%,rgba(255,250,248,.7),transparent 70%),var(--lq-bg,#F6E8E5);color:var(--lq-ink,#3A2A2C);opacity:0}
+.lq-detail.is-open{display:block}
+.lq-detail.is-in{opacity:1;transition:opacity .35s ease}
+.lq-detail-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px 4%;min-height:76px;background:linear-gradient(180deg,var(--lq-bg,#F6E8E5) 60%,transparent)}
+.lq-detail-close{position:absolute;left:4%;top:50%;transform:translateY(-50%);padding:12px 24px;border-radius:999px;border:1.5px solid var(--lq-wine,#6B1F35);background:transparent;color:var(--lq-wine,#6B1F35);
+  font:700 12px/1 "Inter",system-ui,sans-serif;letter-spacing:.14em;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.lq-detail-close:hover{background:var(--lq-btn,#6B1F35);color:#fff}
+.lq-detail-close:active,.lq-detail-btn:active{transform:translateY(-50%) scale(.96)}
+.lq-detail-btn:active{transform:scale(.97)}
+.lq-detail-close:focus-visible,.lq-detail-btn:focus-visible{outline:2px solid #b0506d;outline-offset:3px}
+.lq-detail-brand{font:600 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--lq-wine,#6B1F35);letter-spacing:-.01em}
+.lq-detail-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,5vw,96px);align-items:center;max-width:1400px;margin:0 auto;padding:8px clamp(20px,5vw,80px) 56px;min-height:calc(100vh - 76px)}
+.lq-detail-copy{justify-self:stretch;max-width:700px;width:100%;justify-self:end}
+.lq-detail-genre{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.lq-detail-genre #lqDetailGenre{display:inline-flex;padding:9px 18px;border-radius:99px;background:var(--lq-tint2,rgba(107,31,53,.12));color:var(--lq-wine,#6B1F35);font:700 13px/1 "Inter",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.lq-detail-rating{font:700 15px/1 "Inter",system-ui,sans-serif;color:#A8741F}
+.lq-detail-title{margin:0 0 10px;font:600 clamp(48px,6vw,88px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:-.025em;color:var(--lq-wine-deep,#4A1424)}
+.lq-detail-author{margin:0 0 24px;font:500 clamp(19px,1.8vw,24px)/1.3 "Cormorant Garamond",Georgia,serif;font-style:italic;color:var(--lq-wine-soft,#8E2F4D)}
+.lq-detail-desc{margin:0 0 22px;font:500 clamp(20px,1.7vw,24px)/1.55 "Cormorant Garamond",Georgia,serif;color:var(--lq-ink,#3A2A2C)}
+.lq-detail-sub{margin:0 0 8px;font:700 12.5px/1 "Inter",system-ui,sans-serif!important;letter-spacing:.2em;text-transform:uppercase;color:var(--lq-wine-soft,#8E2F4D)}
+.lq-detail-overview{margin:0 0 26px;font:400 16.5px/1.75 "Inter",system-ui,sans-serif;color:var(--lq-muted,#745F62)}
+.lq-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 32px}
+.lq-facts div{padding:16px 18px;border:1px solid var(--lq-line,#E3C9C6);border-radius:16px;background:var(--lq-surface,#FCF5F3)}
+.lq-facts dt{margin:0 0 5px;font:600 12.5px/1 "Inter",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lq-muted,#745F62)}
+.lq-facts dd{margin:0;font:600 18px/1.3 "Inter",system-ui,sans-serif;color:var(--lq-ink,#3A2A2C)}
+.lq-facts dd.ok{color:#2F7A52}.lq-facts dd.out{color:#A5453F}
+.lq-detail-actions{display:flex;flex-wrap:wrap;gap:12px}
+.lq-detail-btn{padding:18px 32px;border-radius:999px;font:700 14px/1 "Inter",system-ui,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.lq-detail-btn.fill{border:1.5px solid var(--lq-btn,#6B1F35);background:var(--lq-btn,#6B1F35);color:#fff;box-shadow:0 12px 24px rgba(107,31,53,.22)}
+.lq-detail-btn.fill:hover:not(:disabled){background:var(--lq-btn-hover,#541629);transform:translateY(-2px)}
+.lq-detail-btn.fill:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.lq-detail-btn.line{border:1.5px solid var(--lq-wine,#6B1F35);background:transparent;color:var(--lq-wine,#6B1F35)}
+.lq-detail-btn.line:hover{background:var(--lq-btn,#6B1F35);color:#fff;transform:translateY(-2px)}
+.lq-detail-cover{position:relative;justify-self:start;width:min(100%,500px,calc((100vh - 150px)*.6667));aspect-ratio:2/3;border-radius:3px 8px 8px 3px;box-shadow:0 44px 70px -22px rgba(74,20,36,.62),0 10px 22px rgba(74,20,36,.22);will-change:transform}
+.lq-detail.is-in .lq-detail-copy>*{animation:lqRise .7s cubic-bezier(.2,.8,.2,1) both}
+.lq-detail.is-in .lq-detail-copy>*:nth-child(1){animation-delay:.12s}.lq-detail.is-in .lq-detail-copy>*:nth-child(2){animation-delay:.17s}
+.lq-detail.is-in .lq-detail-copy>*:nth-child(3){animation-delay:.22s}.lq-detail.is-in .lq-detail-copy>*:nth-child(4){animation-delay:.27s}
+.lq-detail.is-in .lq-detail-copy>*:nth-child(5){animation-delay:.32s}.lq-detail.is-in .lq-detail-copy>*:nth-child(6){animation-delay:.37s}
+.lq-detail.is-in .lq-detail-copy>*:nth-child(7){animation-delay:.42s}.lq-detail.is-in .lq-detail-copy>*:nth-child(8){animation-delay:.47s}
+@keyframes lqRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .lq-detail-body{grid-template-columns:1fr;gap:28px;padding-top:0;min-height:0;justify-items:center}
+  .lq-detail-cover{order:-1;justify-self:center;width:min(66%,340px)}
+  .lq-detail-copy{justify-self:center}
+}
+@media(max-width:640px){
+  .lq-hero{padding:34px 4% 18px}
+  .lq-overline{font-size:9px;letter-spacing:.3em;text-indent:.3em}
+  .lq-shelf{margin-top:12px}
+  .lq-arrow{width:36px;height:36px;font-size:17px}
+  .lq-caption-title{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lq-book,.lq-cursor{transition:none}
+  .lq-detail.is-in,.lq-detail.is-in .lq-detail-copy>*{transition:none;animation:none}
+}
+
+/* ---------- Dark theme ---------- */
+body[data-theme="dark"] .lq-hero{background:radial-gradient(ellipse 60% 46% at 50% 24%,rgba(120,50,78,.35),rgba(120,50,78,0) 72%),radial-gradient(ellipse 70% 40% at 50% 86%,rgba(150,60,90,.28),rgba(150,60,90,0) 72%),linear-gradient(180deg,#2a1c20,#21191C)}
+body[data-theme="dark"] .lq-hero h1{color:#f6e4da}
+body[data-theme="dark"] .lq-tagline{color:#e9c3cc}
+body[data-theme="dark"] .lq-lead,body[data-theme="dark"] .lq-overline,body[data-theme="dark"] .lq-caption-meta{color:#c9b0b6}
+body[data-theme="dark"] .lq-caption-title{color:#f1d9d9}
+body[data-theme="dark"] .lq-btn-line{background:transparent;color:#f1d9d9;border-color:rgba(241,217,217,.4)}
+body[data-theme="dark"] .lq-btn-line:hover{background:#c0607f;border-color:#c0607f;color:#fff}
+body[data-theme="dark"] .lq-ledge{background:linear-gradient(180deg,#5b3844,#3c2430);box-shadow:0 18px 26px -6px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.12) inset}
+body[data-theme="dark"] .lq-ledge{background:linear-gradient(180deg,#5b3844,#3c2430)}
+body[data-theme="dark"] .lq-detail-rating{color:#E7B65C}
+body[data-theme="dark"] .lq-detail-top{background:linear-gradient(180deg,var(--lq-bg) 60%,transparent)}

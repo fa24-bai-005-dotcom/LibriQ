@@ -1,0 +1,14 @@
+LibriQ — Featured Book of the Day update
+
+What changed:
+- Added one editorial Featured Book of the Day section immediately above the existing catalogue grid.
+- The featured title is selected from the live /api/books catalogue.
+- A different book is selected on refresh when the catalogue contains more than one book. The previous book ID is stored in localStorage to avoid an immediate repeat.
+- The Discover button opens the existing LibriQ book detail interaction.
+
+Only these files were changed:
+- templates/index.html
+- static/css/style.css
+- static/js/app.js
+
+Backend, database, ML, KRR, routes, catalogue grid, and other application modules were not changed.
