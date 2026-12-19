@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TruthLens command center</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+
+
+<div id="progress"></div><canvas id="dust" aria-hidden="true"></canvas>
+<div id="dock" aria-live="polite"><p id="dockSay"></p><button type="button" id="dockBot" aria-label="Lens assistant"><svg viewBox="0 0 100 100"><line x1="50" y1="20" x2="50" y2="9" stroke="#A4955B" stroke-width="4"/><circle class="dk-dot" cx="50" cy="8" r="6" fill="#f0d98c"/><path d="M14 48Q14 18 50 18T86 48L81 70Q74 90 50 91Q26 90 19 70Z" fill="#E5D9B8" stroke="#4A412A" stroke-width="3"/><rect x="24" y="37" width="52" height="31" rx="14" fill="#1c180e"/><g class="dk-eyes" fill="#f0d98c"><circle cx="39" cy="52" r="6"/><circle cx="61" cy="52" r="6"/></g></svg></button></div>
+<div class="app">
+<aside aria-label="Main navigation">
+  <div class="brand"><i></i><div><b>truthlens</b><small>INTELLIGENCE SYSTEM</small></div></div>
+  <div class="lab">WORKSPACE</div>
+  <a class="nav" href="#overview" data-v="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Overview</a>
+  <a class="nav" href="#analyzer" data-v="analyzer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Universal analyzer<em>NEW</em></a>
+  <a class="nav" href="#investigations" data-v="investigations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Investigations</a>
+  <div class="lab">MEDIA WORKSPACES</div>
+  <a class="nav" href="#text" data-v="text">Text intelligence</a>
+  <a class="nav" href="#image" data-v="image">Image OCR & forensics</a>
+  <a class="nav" href="#audio" data-v="audio">Audio intelligence</a>
+  <a class="nav" href="#video" data-v="video">Video forensics</a>
+  <a class="nav" href="#documents" data-v="documents">Document intelligence</a>
+  <div class="lab">INTELLIGENCE</div>
+  <a class="nav" href="#analytics" data-v="analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</a>
+  <a class="nav" href="#models" data-v="models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg>Model laboratory</a>
+  <div class="lab">RESEARCH & SUPPORT</div>
+  <a class="nav" href="#datasets" data-v="datasets">Dataset explorer</a>
+  <a class="nav" href="#evidence" data-v="evidence">Saved evidence</a>
+  <a class="nav" href="#notifications" data-v="notifications">Notifications</a>
+  <a class="nav" href="#help" data-v="help">Help & methodology</a>
+  <div class="me"><div class="av">TL</div><div><b style="font-size:13px">Investigator</b><small>Demo workspace</small></div></div>
+</aside>
+
+<main>
+  <div class="top">
+    <span class="crumb">Workspace &nbsp;/&nbsp; <b id="crumb">Overview</b></span>
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span class="sr" style="position:absolute;left:-9999px">Search investigations</span><input id="q" type="text" placeholder="Search investigations" autocomplete="off"></label>
+    <span class="sys" id="apiStatus">CHECKING API</span>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="view" id="v-overview">
+    <section class="xhero">
+      <div class="bigword" aria-hidden="true">TRUTHLENS</div>
+      <div class="side left reveal"><p class="eye">Multimodal investigation platform</p><h1>See beyond<br>the <em>story.</em></h1><p class="lead">Investigate suspicious text, images, voice and video in one place. Follow the evidence, not the noise.</p><div class="cta"><button class="btn pri" type="button" data-go="details">Enter your details →</button><button class="ghost" type="button" data-go="how">How it works ↓</button></div></div>
+      <div class="stage xstage" id="stage"><div class="bubble" id="bubble" role="status"><b>Lens</b>Hi! Drop in anything suspicious and I will check it.</div><svg id="bot" viewBox="0 0 600 734" role="img" aria-label="Lens, the TruthLens robot. Its head follows your cursor."><defs><linearGradient id="mShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBEF"/><stop offset=".45" stop-color="#E5D9B8"/><stop offset="1" stop-color="#8d7c4c"/></linearGradient><linearGradient id="mBrass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5D9B8"/><stop offset=".5" stop-color="#A4955B"/><stop offset="1" stop-color="#5c4d2c"/></linearGradient><linearGradient id="mDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B693F"/><stop offset=".5" stop-color="#4A412A"/><stop offset="1" stop-color="#1c180e"/></linearGradient><linearGradient id="mVisor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3320"/><stop offset="1" stop-color="#0c0a05"/></linearGradient><radialGradient id="mCore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffdf2"/><stop offset=".45" stop-color="#f0d98c"/><stop offset="1" stop-color="#8a6f2c"/></radialGradient><filter id="fGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="orbit"><ellipse cx="300" cy="380" rx="285" ry="80" fill="none" stroke="#CBBE8A" stroke-opacity=".35" stroke-dasharray="4 12"/></g><g class="float" id="float"><g id="body"><line x1="176" y1="300" x2="134" y2="420" stroke="url(#mDark)" stroke-width="30" stroke-linecap="round"/><rect x="128" y="318" width="56" height="84" rx="26" fill="url(#mShell)" stroke="#4A412A" stroke-width="2" transform="rotate(19 156 360)"/><circle cx="134" cy="424" r="22" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="134" cy="424" r="9" fill="url(#mBrass)"/><rect x="95" y="440" width="62" height="100" rx="26" fill="url(#mShell)" stroke="#4A412A" stroke-width="2" transform="rotate(5 126 490)"/><circle cx="123" cy="548" r="16" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="123" cy="548" r="7" fill="url(#mBrass)"/><rect x="99" y="556" width="14" height="34" rx="7" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><rect x="116" y="556" width="14" height="42" rx="7" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><rect x="133" y="556" width="14" height="34" rx="7" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><circle cx="176" cy="300" r="34" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="176" cy="300" r="14" fill="url(#mBrass)"/><rect x="226" y="600" width="58" height="100" rx="24" fill="url(#mShell)" stroke="#4A412A" stroke-width="2" /><rect x="316" y="600" width="58" height="100" rx="24" fill="url(#mShell)" stroke="#4A412A" stroke-width="2" /><circle cx="255" cy="604" r="20" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="255" cy="604" r="8" fill="url(#mBrass)"/><circle cx="345" cy="604" r="20" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="345" cy="604" r="8" fill="url(#mBrass)"/><rect x="232" y="534" width="136" height="62" rx="26" fill="url(#mDark)" stroke="#4A412A" stroke-width="2" /><rect x="262" y="546" width="76" height="36" rx="14" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><rect x="250" y="474" width="100" height="18" rx="9" fill="url(#mDark)" stroke="#4A412A" stroke-width="2" /><rect x="254" y="494" width="92" height="18" rx="9" fill="url(#mDark)" stroke="#4A412A" stroke-width="2" /><rect x="258" y="514" width="84" height="18" rx="9" fill="url(#mDark)" stroke="#4A412A" stroke-width="2" /><path d="M184 272 Q300 232 416 272 L396 410 Q380 470 336 480 L264 480 Q220 470 204 410 Z" fill="url(#mShell)" stroke="#4A412A" stroke-width="2.5"/><path d="M214 292 Q300 266 386 292 L370 372 L330 404 L270 404 L230 372 Z" fill="none" stroke="#7B693F" stroke-width="2.5" opacity=".7"/><path d="M236 434 H364 M248 450 H352" stroke="#7B693F" stroke-width="5" stroke-linecap="round" opacity=".6"/><circle cx="300" cy="348" r="44" fill="url(#mDark)" stroke="#A4955B" stroke-width="4"/><circle class="ring" cx="300" cy="348" r="35" fill="none" stroke="#E5D9B8" stroke-width="3" stroke-dasharray="14 9"/><circle class="chest core" cx="300" cy="348" r="21" fill="url(#mCore)" filter="url(#fGlow)"/></g><rect x="272" y="218" width="56" height="58" rx="12" fill="url(#mDark)" stroke="#4A412A" stroke-width="2" /><path d="M274 236h52M274 252h52" stroke="#A4955B" stroke-width="3"/><rect x="206" y="694" width="84" height="34" rx="16" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2"/><rect x="310" y="694" width="84" height="34" rx="16" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2"/><g id="headwrap"><g id="head" style="transform-origin:300px 232px"><line x1="300" y1="54" x2="300" y2="24" stroke="#A4955B" stroke-width="5" stroke-linecap="round"/><circle class="dot" cx="300" cy="18" r="9" fill="#f0d98c" filter="url(#fGlow)"/><circle cx="188" cy="142" r="28" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="188" cy="142" r="12" fill="url(#mBrass)"/><circle cx="412" cy="142" r="28" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="412" cy="142" r="12" fill="url(#mBrass)"/><path d="M196 128 Q196 46 300 46 Q404 46 404 128 L394 184 Q380 232 300 236 Q220 232 206 184 Z" fill="url(#mShell)" stroke="#4A412A" stroke-width="2.5"/><path d="M300 48 V76 M232 70 Q300 52 368 70" stroke="#7B693F" stroke-width="3" fill="none"/><ellipse cx="250" cy="72" rx="30" ry="9" transform="rotate(-18 250 72)" fill="#fff" opacity=".7"/><g id="face"><rect x="214" y="94" width="172" height="104" rx="44" fill="url(#mVisor)" stroke="#A4955B" stroke-width="3"/><g class="eyes"><g class="eye-g" id="eyeL"><circle cx="262" cy="138" r="20" fill="none" stroke="#f0d98c" stroke-width="3" opacity=".55"/><g class="pup"><circle cx="262" cy="138" r="11" fill="url(#mCore)" filter="url(#fGlow)"/><circle cx="258" cy="134" r="3" fill="#fff"/></g></g><g class="eye-g" id="eyeR"><circle cx="338" cy="138" r="20" fill="none" stroke="#f0d98c" stroke-width="3" opacity=".55"/><g class="pup"><circle cx="338" cy="138" r="11" fill="url(#mCore)" filter="url(#fGlow)"/><circle cx="334" cy="134" r="3" fill="#fff"/></g></g></g><path class="mouth-n" d="M278 176 H322" stroke="#f0d98c" stroke-width="4" fill="none" stroke-linecap="round"/><path class="mouth-h" d="M272 170 Q300 194 328 170" stroke="#f0d98c" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></g></g><g id="armR" style="transform-origin:424px 300px"><line x1="424" y1="300" x2="466" y2="420" stroke="url(#mDark)" stroke-width="30" stroke-linecap="round"/><rect x="416" y="318" width="56" height="84" rx="26" fill="url(#mShell)" stroke="#4A412A" stroke-width="2" transform="rotate(-19 444 360)"/><circle cx="466" cy="424" r="22" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="466" cy="424" r="9" fill="url(#mBrass)"/><rect x="443" y="440" width="62" height="100" rx="26" fill="url(#mShell)" stroke="#4A412A" stroke-width="2" transform="rotate(-5 474 490)"/><circle cx="477" cy="548" r="16" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="477" cy="548" r="7" fill="url(#mBrass)"/><rect x="453" y="556" width="14" height="34" rx="7" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><rect x="470" y="556" width="14" height="42" rx="7" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><rect x="487" y="556" width="14" height="34" rx="7" fill="url(#mBrass)" stroke="#4A412A" stroke-width="2" /><circle cx="424" cy="300" r="34" fill="url(#mDark)" stroke="#A4955B" stroke-width="3"/><circle cx="424" cy="300" r="14" fill="url(#mBrass)"/></g></g></svg><button class="hi" id="hi" type="button" aria-label="Make Lens wave hello">👋 Say hi</button></div>
+      <div class="side right reveal"><p class="eye">Advanced analysis system</p><p class="lead">A locally trained classifier, evidence search and source checks. A model score is a signal, never proof.</p></div>
+      <div class="stats"><div class="stat s1" data-tilt><b data-count="93">93</b><b>%</b><span>held-out test accuracy*</span></div><div class="stat s2" data-tilt><b data-count="6300">6300</b><b>+</b><span>articles in the training set</span></div><div class="stat s3" data-tilt><b data-count="5">5</b><b></b><span>content types: text, image, audio, video, PDF</span></div><div class="stat s4" data-tilt><b data-count="4">4</b><b></b><span>models compared</span></div></div>
+    </section>
+    <p class="foot">*Measured on one dataset of mostly 2016 US politics. Expect lower accuracy on other news.</p>
+    <div class="marquee" aria-hidden="true"><div><span>Claim verification</span><span>Source credibility</span><span>Explainable AI</span><span>Evidence research</span><span>Media hashing</span><span>PDF reports</span><span>Claim verification</span><span>Source credibility</span><span>Explainable AI</span><span>Evidence research</span><span>Media hashing</span><span>PDF reports</span></div></div>
+
+    <section class="xsec light" id="how"><p class="eye reveal">How it works</p><h2 class="reveal">Four steps from doubt to evidence</h2>
+      <div class="steps"><article class="step reveal" data-tilt style="--d:0.0s"><i>01</i><h3>Submit</h3><p>Paste an article or upload a file.</p></article><article class="step reveal" data-tilt style="--d:0.12s"><i>02</i><h3>Extract</h3><p>Text is pulled from images, audio and PDFs when the tools are installed.</p></article><article class="step reveal" data-tilt style="--d:0.24s"><i>03</i><h3>Classify</h3><p>The trained model estimates real or fake writing patterns.</p></article><article class="step reveal" data-tilt style="--d:0.36s"><i>04</i><h3>Verify</h3><p>Search related reporting and check the sources yourself.</p></article></div></section>
+
+    <section class="xsec"><p class="eye reveal">Workspaces</p><h2 class="reveal">Pick where to investigate</h2>
+      <div class="cards"><a class="fcard reveal" data-tilt style="--d:0.0s" href="#analyzer"><h3>Universal analyzer</h3><p>Text to real/fake probability.</p><span>Open →</span></a><a class="fcard reveal" data-tilt style="--d:0.08s" href="#verification"><h3>Claim verification</h3><p>Find related reporting.</p><span>Open →</span></a><a class="fcard reveal" data-tilt style="--d:0.16s" href="#explain"><h3>Explainable AI</h3><p>See which words moved the score.</p><span>Open →</span></a><a class="fcard reveal" data-tilt style="--d:0.24s" href="#image"><h3>Image OCR</h3><p>Read text inside pictures.</p><span>Open →</span></a><a class="fcard reveal" data-tilt style="--d:0.32s" href="#sources"><h3>Source credibility</h3><p>Check a publisher.</p><span>Open →</span></a><a class="fcard reveal" data-tilt style="--d:0.4s" href="#reports"><h3>Reports center</h3><p>Download a PDF case file.</p><span>Open →</span></a></div></section>
+
+    <section class="xsec light" id="details"><p class="eye reveal">Your details</p><h2 class="reveal">Tell Lens what to check</h2>
+      <form class="dform reveal" id="detailsForm" novalidate>
+        <label>Your name<input id="dName" autocomplete="name" placeholder="Your name"></label>
+        <label>Email <small>optional, to create an account</small><input id="dEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password <small>10+ characters, only with email</small><input id="dPass" type="password" autocomplete="current-password"></label>
+        <label class="wide">Article text<textarea id="dText" rows="6" placeholder="Paste an English article (20+ characters)"></textarea></label>
+        <button class="btn pri wide" type="submit" id="dGo">Analyze with Lens</button>
+        <div class="wide dresult" id="dResult" aria-live="polite"></div>
+      </form></section>
+
+    <div class="ph"><div><p class="eye">Your workspace</p><h2>Intelligence overview</h2><p class="sub">Milestone 1 preview: overview charts are illustrative until connected to live investigation records.</p></div>
+      <div class="seg" role="group" aria-label="Date range" id="range"><button type="button" data-d="7" aria-pressed="false">7 days</button><button type="button" data-d="14" aria-pressed="false">14 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button></div></div>
+    <div class="grid g4" id="kpis"></div>
+
+    <div class="grid g21 sec">
+      <div class="card"><div class="ch"><div><h3>Analyses and flagged articles</h3><p id="trendSub">Daily volume</p></div><button class="tab" id="tblBtn" type="button">View as table</button></div>
+        <div class="chart" id="trend"></div><div class="tw" id="trendTbl" hidden></div>
+        <div class="legend"><span><i style="background:var(--c1)"></i>Analyses</span><span><i style="background:var(--c2)"></i>Flagged as likely fake</span></div></div>
+      <div class="card"><div class="ch"><div><h3>Verdict mix</h3><p>Share of analyses in range</p></div></div><div id="verdictDonut" class="donut" style="grid-template-columns:minmax(0,1fr)"></div></div>
+    </div>
+    <div class="grid g3 sec">
+      <div class="card"><div class="ch"><div><h3>Most flagged topics</h3><p>Likely-fake share by topic</p></div></div><div class="hb" id="topics"></div></div>
+      <div class="card"><div class="ch"><div><h3>Verdicts by weekday</h3><p>All analyses, last 60 days</p></div></div><div class="chart" id="weekday"></div>
+        <div class="legend"><span><i style="background:var(--bad)"></i>Likely fake</span><span><i style="background:var(--warn)"></i>Uncertain</span><span><i style="background:var(--good)"></i>Likely real</span></div></div>
+      <div class="card"><div class="ch"><div><h3>Recent investigations</h3><p>Latest five</p></div><a class="ghost" href="#investigations" style="font-size:12.5px">View all →</a></div><div class="feed" id="feed"></div></div>
+    </div>
+  </div>
+
+  <!-- ANALYZER -->
+  <div class="view" id="v-analyzer" hidden>
+    <div class="ph"><div><p class="eye">Universal analyzer</p><h2>Check an article, see the reasons</h2><p class="sub">Submit text to save a real investigation. Predictions come from your locally trained model.</p></div></div>
+    <div class="grid g2" style="grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start">
+      <div class="card">
+        <p class="mini">Live backend mode · No synthetic sample predictions</p>
+        <label class="fl" for="txt">Article text</label><textarea id="txt" spellcheck="false"></textarea>
+        <label class="fl" for="dom">Source URL or publisher (optional)</label><input class="f" type="text" id="dom" spellcheck="false" autocomplete="off" placeholder="https://example.org/article"><label class="fl" for="language">Content language</label><select class="f" id="language"><option value="en" selected>English</option></select><button class="btn pri" id="apiAnalyze" type="button" style="margin-top:16px">Analyze & save investigation</button><div style="border-top:1px solid var(--line);margin-top:18px;padding-top:14px"><label class="fl" for="uploadFile">Or upload a file (maximum 20 MB)</label><input class="f" id="uploadFile" type="file" accept=".txt,.md,.csv,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.wav,.mp3,.m4a,.ogg,.flac,.aac,.mp4,.mov,.mkv,.webm,.avi,.m4v,.pdf"><button class="btn" id="uploadBtn" type="button" style="margin-top:10px">Upload & create case</button></div><p class="mini" id="apiResult" role="status" aria-live="polite">Connect to the local API to begin.</p>
+      </div>
+      <div class="card" aria-live="polite" style="display:grid;gap:20px">
+        <div style="display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:20px;align-items:center"><div class="gauge" id="gauge"></div><div><span class="pill" id="vpill">—</span><h3 id="vtitle" style="font:800 24px/1.15 var(--display);margin:10px 0 4px"></h3><p class="mini" id="vsub" style="margin:0"></p></div></div>
+        <div><p class="eye" style="color:var(--muted);margin-bottom:10px">Model output</p><div class="votes" id="votes"></div></div><section class="probability-card" id="universalProbabilityChart"><div class="prob-empty">No prediction yet. A trained model is required.</div></section>
+        <div><p class="eye" style="color:var(--muted);margin-bottom:10px">Investigation content</p><div class="hl" id="hl"></div>
+          <div class="legend"><span><i style="background:var(--bad)"></i>Manipulative wording</span><span><i style="background:var(--warn)"></i>Unverifiable or absolute</span><span><i style="background:var(--good)"></i>Verifiable cues</span></div></div>
+        <div><p class="eye" style="color:var(--muted);margin-bottom:10px">Backend status & limitations</p><ul class="flags" id="flags"></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEDICATED MEDIA WORKSPACES -->
+  <div class="view" id="v-text" hidden>
+    <div class="ph"><div><p class="eye">Workspace 01 · Text intelligence</p><h2>Investigate written claims</h2><p class="sub">Analyze English text. Classification only appears after a real model has been trained.</p></div></div>
+    <div class="card media-workspace"><label class="fl" for="textWorkspaceInput">Paste article, message or claim</label><textarea id="textWorkspaceInput" placeholder="Paste the complete message or article here…"></textarea><label class="fl" for="textWorkspaceLanguage">Language</label><select class="f" id="textWorkspaceLanguage"><option value="en" selected>English</option></select><button class="btn pri" id="textWorkspaceRun">Analyze text</button><pre class="workspace-result" id="textWorkspaceResult" aria-live="polite">Your investigation result will appear here.</pre>
+      <section class="card probability-card" id="textProbabilityChart" aria-live="polite"><div class="ch"><div><h3>Classification probability</h3><p>Updates only from a trained model prediction</p></div></div><div class="prob-empty">No prediction yet. Run an analysis to populate this chart.</div></section></div>
+  </div>
+  <div class="view" id="v-image" hidden>
+    <div class="ph"><div><p class="eye">Workspace 02 · Image intelligence</p><h2>Read text inside images</h2><p class="sub">Upload screenshots, notices or news images. OCR extracts visible words; it does not prove image authenticity.</p></div></div>
+    <div class="card media-workspace"><label class="fl" for="imageWorkspaceFile">Choose image (PNG, JPG, WEBP, BMP, TIFF · 20 MB max)</label><input class="f" id="imageWorkspaceFile" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,image/*"><label class="fl" for="imageWorkspaceLanguage">OCR language (English only)</label><select class="f" id="imageWorkspaceLanguage"><option value="eng" selected>English</option></select><button class="btn pri" id="imageWorkspaceRun">Upload & extract text</button><pre class="workspace-result" id="imageWorkspaceResult" aria-live="polite">OCR status and extracted text will appear here.</pre>
+      <section class="card probability-card" id="imageProbabilityChart" aria-live="polite"><div class="ch"><div><h3>Classification probability</h3><p>Updates only from a trained model prediction</p></div></div><div class="prob-empty">No prediction yet. Run an analysis to populate this chart.</div></section></div>
+  </div>
+  <div class="view" id="v-audio" hidden>
+    <div class="ph"><div><p class="eye">Workspace 03 · Audio intelligence</p><h2>Transcribe voice notes</h2><p class="sub">Upload WhatsApp voice notes or audio files. CPU transcription uses faster-whisper when installed.</p></div></div>
+    <div class="card media-workspace"><label class="fl" for="audioWorkspaceFile">Choose audio (WAV, MP3, M4A, OGG, FLAC, AAC · 20 MB max)</label><input class="f" id="audioWorkspaceFile" type="file" accept=".wav,.mp3,.m4a,.ogg,.flac,.aac,audio/*"><label class="fl" for="audioWorkspaceLanguage">Spoken language (English only)</label><select class="f" id="audioWorkspaceLanguage"><option value="en" selected>English</option></select><button class="btn pri" id="audioWorkspaceRun">Upload & transcribe</button><pre class="workspace-result" id="audioWorkspaceResult" aria-live="polite">Transcription status and segments will appear here.</pre>
+      <section class="card probability-card" id="audioProbabilityChart" aria-live="polite"><div class="ch"><div><h3>Classification probability</h3><p>Updates only from a trained model prediction</p></div></div><div class="prob-empty">No prediction yet. Run an analysis to populate this chart.</div></section></div>
+  </div>
+  <div class="view" id="v-video" hidden>
+    <div class="ph"><div><p class="eye">Workspace 04 · Video intelligence</p><h2>Inspect circulating video</h2><p class="sub">Sample frames and attempt audio extraction/transcription. This is screening, not proof of manipulation or authenticity.</p></div></div>
+    <div class="card media-workspace"><label class="fl" for="videoWorkspaceFile">Choose video (MP4, MOV, MKV, WEBM, AVI, M4V · 20 MB max)</label><input class="f" id="videoWorkspaceFile" type="file" accept=".mp4,.mov,.mkv,.webm,.avi,.m4v,video/*"><label class="fl" for="videoWorkspaceLanguage">Audio language (English only)</label><select class="f" id="videoWorkspaceLanguage"><option value="en" selected>English</option></select><button class="btn pri" id="videoWorkspaceRun">Upload & inspect video</button><pre class="workspace-result" id="videoWorkspaceResult" aria-live="polite">Frame and audio analysis will appear here.</pre>
+      <section class="card probability-card" id="videoProbabilityChart" aria-live="polite"><div class="ch"><div><h3>Classification probability</h3><p>Updates only from a trained model prediction</p></div></div><div class="prob-empty">No prediction yet. Run an analysis to populate this chart.</div></section></div>
+  </div>
+  <div class="view" id="v-documents" hidden>
+    <div class="ph"><div><p class="eye">Workspace 05 · Document intelligence</p><h2>Extract text from documents</h2><p class="sub">Upload PDF, TXT or Markdown files. Scanned/image-only PDF pages use English OCR when Tesseract is installed.</p></div></div>
+    <div class="card media-workspace"><label class="fl" for="documentWorkspaceFile">Choose document (PDF, TXT, MD · 20 MB max)</label><input class="f" id="documentWorkspaceFile" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain"><button class="btn pri" id="documentWorkspaceRun">Upload & extract document</button><pre class="workspace-result" id="documentWorkspaceResult" aria-live="polite">Document extraction status will appear here.</pre>
+      <section class="card probability-card" id="documentsProbabilityChart" aria-live="polite"><div class="ch"><div><h3>Classification probability</h3><p>Updates only from a trained model prediction</p></div></div><div class="prob-empty">No prediction yet. Run an analysis to populate this chart.</div></section></div>
+  </div>
+
+  <!-- INVESTIGATIONS -->
+  <div class="view" id="v-investigations" hidden>
+    <div class="ph"><div><p class="eye">Case library</p><h2>Investigations</h2><p class="sub" id="invSub"></p></div>
+      <div class="seg" id="vfilter" role="group" aria-label="Filter by verdict"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="fake" aria-pressed="false">Likely fake</button><button type="button" data-f="unc" aria-pressed="false">Uncertain</button><button type="button" data-f="real" aria-pressed="false">Likely real</button></div></div>
+    <div class="card" style="padding:8px 8px 14px"><div class="tw"><table class="dt" id="inv"><thead><tr>
+      <th><button type="button" data-k="id">Case</button></th><th><button type="button" data-k="title">Headline</button></th><th><button type="button" data-k="type">Type</button></th><th><button type="button" data-k="verdict">Verdict</button></th><th class="num"><button type="button" data-k="risk">Risk</button></th><th><button type="button" data-k="source">Source</button></th><th class="num"><button type="button" data-k="ts">Date</button></th></tr></thead><tbody></tbody></table></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 12px 0"><span class="mini" id="invCount"></span><button class="chip" id="more" type="button">Show more</button></div></div>
+  </div>
+
+  <!-- ANALYTICS -->
+  <div class="view" id="v-analytics" hidden>
+    <div class="ph"><div><p class="eye">Analytics and insights</p><h2>Patterns across all content</h2><p class="sub">Analytics workspace layout preview. Live metrics will be connected after enough real investigations exist.</p></div></div>
+    <div class="grid g21"><div class="card"><div class="ch"><div><h3>Average risk score over time</h3><p>Higher means more likely misleading</p></div></div><div class="chart" id="riskLine"></div></div>
+      <div class="card"><div class="ch"><div><h3>Content types</h3><p>Share of submissions</p></div></div><div id="typeDonut" class="donut" style="grid-template-columns:minmax(0,1fr)"></div></div></div>
+    <div class="grid g2 sec"><div class="card"><div class="ch"><div><h3>When people check content</h3><p>Analyses by weekday and time of day</p></div></div><div id="heat"></div><div class="legend" style="align-items:center"><span>Fewer</span><span style="width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(203,190,138,.1),#cbbe8a)"></span><span>More</span></div></div>
+      <div class="card"><div class="ch"><div><h3>Time to verdict</h3><p>Median seconds by content type</p></div></div><div class="hb" id="latency"></div></div></div>
+  </div>
+
+  <!-- MODEL TRAINING LAB -->
+  <div class="view" id="v-models" hidden>
+    <div class="ph"><div><p class="eye">Workspace 06 · Model training laboratory</p><h2>Train and evaluate the text model</h2><p class="sub">No model or benchmark score is assumed. Training runs locally from a reviewed, labelled CSV that you provide.</p></div></div>
+    <div class="grid g2"><div class="card"><h3>Training readiness</h3><p class="mini" id="trainingCapabilities">Checking local backend capabilities…</p><div id="trainingStatus" class="workspace-result">Model status will appear here.</div></div>
+    <div class="card"><h3>Dataset requirements</h3><p class="sub">Prepare a CSV with exactly these columns:</p><pre class="workspace-result">text,label
+"A reviewed news article…",real
+"Another reviewed article…",fake</pre><p class="mini">Use genuine labels from a documented dataset. Do not invent labels or mix claim-verification labels with real/fake news labels.</p></div></div>
+    <div class="card sec probability-card" id="modelMetricsChart"><div class="ch"><div><h3>Model evaluation metrics</h3><p>Accuracy and macro-F1 from the saved test split</p></div></div><div class="prob-empty">No training metrics yet. Train a model to populate this chart.</div></div>
+    <div class="card sec"><h3>Run training on this laptop</h3><p class="sub">After placing your reviewed CSV inside <code>backend\datasets\raw</code>, run these commands from the project root in PowerShell:</p><pre class="workspace-result">cd backend
+.venv\Scripts\python.exe train_text_model.py datasets\raw\your_dataset.csv</pre><p class="mini">The script writes the model artifact and measured evaluation metrics to <code>backend\model_artifacts</code>. It uses a random stratified baseline split; source/event-aware and external testing are still needed before claiming generalization.</p></div>
+  </div>
+
+  <!-- DATASET EXPLORER -->
+  <div class="view" id="v-datasets" hidden>
+    <div class="ph"><div><p class="eye">Research data</p><h2>Dataset explorer</h2><p class="sub">Review dataset purpose, provenance and local availability before training.</p></div></div>
+    <div class="card"><div class="ch"><div><h3>Dataset catalog</h3><p>Catalog entries are references, not proof that the files are downloaded or licensed.</p></div><button class="btn" id="refreshDatasets" type="button">Refresh catalog</button></div><div id="datasetCatalog" class="library-list">Loading dataset catalog…</div></div>
+    <div class="card sec"><h3>Local dataset files</h3><p class="sub">Place approved CSV/TSV files in <code>backend\datasets
+aw</code>. Keep original labels and source notes. Do not mix the LIAR six-class labels with binary real/fake data without a documented mapping.</p><div id="localDatasetFiles" class="workspace-result">Checking local files…</div></div>
+  </div>
+
+  <!-- SAVED EVIDENCE -->
+  <div class="view" id="v-evidence" hidden>
+    <div class="ph"><div><p class="eye">Evidence locker</p><h2>Saved evidence</h2><p class="sub">Pin extracted text from an investigation for quick reference. Saving evidence does not verify its truth.</p></div></div>
+    <div class="card"><h3>Save evidence from a case</h3><p class="sub">Enter an investigation ID that already contains analyzed or extracted text.</p><div class="evidence-form"><input class="f" id="evidenceCaseId" placeholder="TL-XXXXXXXXXX" aria-label="Investigation ID"><button class="btn pri" id="saveEvidenceBtn" type="button">Save evidence</button></div><p class="mini" id="evidenceActionStatus" aria-live="polite"></p></div>
+    <div class="card sec"><div class="ch"><div><h3>Saved items</h3><p id="evidenceCount">Loading saved evidence…</p></div><button class="btn" id="refreshEvidence" type="button">Refresh</button></div><div id="savedEvidenceList" class="library-list"></div></div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="view" id="v-notifications" hidden>
+    <div class="ph"><div><p class="eye">System status</p><h2>Notifications</h2><p class="sub">Live readiness checks from the local backend. Missing optional tools are shown clearly.</p></div><button class="btn" id="refreshNotifications" type="button">Run checks</button></div>
+    <div id="notificationList" class="library-list card">Checking local services…</div>
+  </div>
+
+  <!-- HELP -->
+  <div class="view" id="v-help" hidden>
+    <div class="ph"><div><p class="eye">How TruthLens works</p><h2>Help & methodology</h2><p class="sub">A transparent guide to what this local-first prototype can and cannot conclude.</p></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>1. Submit content</h3><p class="sub">Use the text workspace or upload an image, audio clip, video, PDF, TXT or Markdown file. Upload limit: 20 MB.</p></div>
+      <div class="card"><h3>2. Extract content</h3><p class="sub">OCR, speech-to-text, frame sampling and PDF text extraction depend on local packages and system tools.</p></div>
+      <div class="card"><h3>3. Classify text</h3><p class="sub">A locally trained classifier can return class probabilities. These are model estimates, not calibrated facts or independent verification.</p></div>
+      <div class="card"><h3>4. Verify independently</h3><p class="sub">TruthLens can now discover related news through Google News RSS and scholarly metadata through Crossref. Retrieved items are leads only: inspect original reports, primary documents, dates and independent corroboration before deciding a claim.</p></div>
+    </div>
+    <div class="card sec"><h3>Important limitations</h3><ul class="help-list"><li>Image OCR and file hashes do not detect image manipulation or prove authenticity; no validated image deepfake model is installed.</li><li>Audio transcription is not speaker identification or voice-cloning detection; no validated audio detector is installed.</li><li>Video frame sampling is not a deepfake detector; no validated video detector is installed.</li><li>Model confidence is not the probability that a statement is true.</li><li>Training metrics depend on dataset quality and split design; random splits can overestimate real-world performance.</li><li>News search results and publisher registry labels are not independent proof; review the original sources manually.</li><li>Accounts are not yet linked to per-user investigation ownership; do not use this local prototype for sensitive multi-user deployments.</li></ul></div>
+  </div>
+</main>
+</div>
+<div id="tip" role="tooltip"></div>
+<script src="js/robot.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/core-api.js"></script>
+<script src="js/workspaces.js"></script>
+<script src="js/library.js"></script>
+<script src="js/advanced_workspaces.js"></script>
+<script src="js/fx.js"></script>
+</body>
+</html>
