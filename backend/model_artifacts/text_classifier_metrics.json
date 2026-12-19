@@ -1,0 +1,61 @@
+{
+  "accuracy": 0.9310071371927042,
+  "macro_f1": 0.9309897774515151,
+  "confusion_matrix": [
+    [
+      597,
+      33
+    ],
+    [
+      54,
+      577
+    ]
+  ],
+  "labels_order": [
+    "fake",
+    "real"
+  ],
+  "classification_report": {
+    "fake": {
+      "precision": 0.9170506912442397,
+      "recall": 0.9476190476190476,
+      "f1-score": 0.9320843091334895,
+      "support": 630.0
+    },
+    "real": {
+      "precision": 0.9459016393442623,
+      "recall": 0.9144215530903328,
+      "f1-score": 0.9298952457695407,
+      "support": 631.0
+    },
+    "accuracy": 0.9310071371927042,
+    "macro avg": {
+      "precision": 0.9314761652942509,
+      "recall": 0.9310203003546902,
+      "f1-score": 0.9309897774515151,
+      "support": 1261.0
+    },
+    "weighted avg": {
+      "precision": 0.9314876050040447,
+      "recall": 0.9310071371927042,
+      "f1-score": 0.9309889094644557,
+      "support": 1261.0
+    }
+  },
+  "samples_total": 6305,
+  "train_samples": 5044,
+  "test_samples": 1261,
+  "created_at": "2026-12-16T15:47:04.813387+00:00",
+  "dataset_file": "news.csv",
+  "split_note": "Random stratified baseline only; group/source/event-aware and external testing are required before generalization claims.",
+  "warning": "Metrics are only valid for the supplied dataset and split; not a truth-verification score.",
+  "model_version": "0.1.0",
+  "model_name": "TF-IDF word+character Logistic Regression",
+  "evaluation_type": "held_out_test",
+  "metric_source": "saved_model_evaluation",
+  "macro_precision": 0.9314761652942509,
+  "macro_recall": 0.9310203003546902,
+  "false_positive_rate": 0.05238095238095238,
+  "false_negative_rate": 0.08557844690966719,
+  "selected_by": "saved deployed model evaluation"
+}

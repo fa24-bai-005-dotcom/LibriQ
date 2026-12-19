@@ -1,0 +1,52 @@
+{
+  "manifest_version": "1.0",
+  "data_cutoff": "2026-12-13",
+  "policy": "Acquire from official dataset hosts; inspect license/terms; preserve source labels and metadata; do not treat today's news as labelled training data.",
+  "datasets": [
+    {
+      "id": "isot",
+      "name": "ISOT Fake News Dataset",
+      "task": "English article classification",
+      "source": "https://www.uvic.ca/engineering/ece/isot/datasets/fake-news/index.php",
+      "format": "CSV",
+      "status": "manual_download_required",
+      "notes": "Keep real/fake article labels and original title/text fields. Check dataset terms."
+    },
+    {
+      "id": "liar",
+      "name": "LIAR",
+      "task": "short-claim credibility classification",
+      "source": "https://www.cs.ucsb.edu/~william/data/liar_dataset.zip",
+      "format": "TSV",
+      "status": "download_script_supported",
+      "notes": "Six-way truthfulness scale; do not collapse into binary labels without a documented mapping."
+    },
+    {
+      "id": "fever",
+      "name": "FEVER",
+      "task": "evidence-based claim verification",
+      "source": "https://fever.ai/dataset/fever.html",
+      "format": "JSONL",
+      "status": "manual_download_required",
+      "notes": "SUPPORTS/REFUTES/NOT ENOUGH INFO; preserve evidence annotations."
+    },
+    {
+      "id": "fakeddit",
+      "name": "Fakeddit",
+      "task": "multimodal misinformation research",
+      "source": "https://github.com/entitize/Fakeddit",
+      "format": "CSV + media references",
+      "status": "manual_download_required",
+      "notes": "Respect Reddit/media terms and split by source/event to reduce leakage."
+    },
+    {
+      "id": "mixedmlfnd",
+      "name": "MixedMLFND",
+      "task": "English-language headline research",
+      "source": "https://github.com/",
+      "format": "dataset-specific",
+      "status": "verify_exact_repository_and_license",
+      "notes": "Do not download a similarly named dataset without confirming provenance, paper, labels and license."
+    }
+  ]
+}
